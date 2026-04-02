@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .live-dot { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 to-blue-950 text-white min-h-screen">
+  <div class="flex h-screen">
+    <div class="w-72 bg-slate-900 border-r border-slate-700 flex flex-col">
+      <div class="p-6 border-b border-slate-700">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-droplet text-4xl text-emerald-500"></i>
+          <div><h1 class="text-2xl font-bold tracking-tight">AquaSmart</h1><p class="text-xs text-emerald-400">Smart Irrigation</p></div>
+        </div>
+      </div>
+      <nav class="flex-1 p-4">
+        <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-xl text-slate-300"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a href="/plants" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-xl text-slate-300"><i class="fa-solid fa-seedling"></i><span>O'simliklar</span></a>
+        <a href="/statistics" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-xl text-slate-300"><i class="fa-solid fa-chart-line"></i><span>Statistika</span></a>
+        <a href="/monitoring" class="flex items-center gap-3 px-4 py-3 bg-emerald-600/20 text-emerald-400 rounded-xl"><i class="fa-solid fa-wifi"></i><span class="font-medium">Monitoring</span></a>
+        <a href="/settings" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-xl text-slate-300"><i class="fa-solid fa-gear"></i><span>Sozlamalar</span></a>
+        <a href="/profile" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-xl text-slate-300"><i class="fa-solid fa-user"></i><span>Profil</span></a>
+      </nav>
+      <div class="p-4 border-t border-slate-800">
+        <button onclick="logout()" class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Chiqish
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-auto">
+      <header class="bg-slate-900 border-b border-slate-700 px-8 py-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <i class="fa-solid fa-wifi text-3xl text-emerald-500"></i>
+          <div>
+            <h2 class="text-3xl font-bold">Real vaqt monitoring</h2>
+            <p class="text-emerald-400 flex items-center gap-2"><span class="w-3 h-3 bg-emerald-500 rounded-full live-dot"></span>Oxirgi yangilanish: <span id="lastUpdate">--</span></p>
+          </div>
+        </div>
+        <button onclick="refreshMonitoring()" class="bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-2xl flex items-center gap-3 transition"><i class="fa-solid fa-arrows-rotate"></i>Yangilash</button>
+      </header>
+
+      <div class="p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          <div class="bg-slate-900 border border-emerald-500/30 rounded-3xl p-6">
+            <div class="flex justify-between"><div><p class="text-slate-400">Tuproq namligi</p><p id="soilMoisture" class="text-5xl font-bold text-emerald-400 mt-2">--%</p></div><i class="fa-solid fa-droplet text-6xl text-emerald-500/30"></i></div>
+            <div class="mt-4 h-2 bg-slate-700 rounded-full overflow-hidden"><div id="soilMoistureBar" class="h-full bg-emerald-500 rounded-full" style="width:0%"></div></div>
+          </div>
+          <div class="bg-slate-900 border border-orange-500/30 rounded-3xl p-6"><div class="flex justify-between"><div><p class="text-slate-400">Harorat</p><p id="temperature" class="text-5xl font-bold text-orange-400 mt-2">-- C</p></div><i class="fa-solid fa-temperature-high text-6xl text-orange-500/30"></i></div></div>
+          <div class="bg-slate-900 border border-blue-500/30 rounded-3xl p-6"><div class="flex justify-between"><div><p class="text-slate-400">Havo namligi</p><p id="airHumidity" class="text-5xl font-bold text-blue-400 mt-2">--%</p></div><i class="fa-solid fa-cloud text-6xl text-blue-500/30"></i></div></div>
+          <div class="bg-slate-900 border border-purple-500/30 rounded-3xl p-6"><div class="flex justify-between"><div><p class="text-slate-400">Yorug'lik</p><p id="lightLevel" class="text-5xl font-bold text-purple-400 mt-2">--</p><p class="text-xs text-slate-400">lux</p></div><i class="fa-solid fa-sun text-6xl text-purple-500/30"></i></div></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-slate-900 rounded-3xl p-7 border border-slate-700"><h3 class="text-xl font-semibold mb-6">Tuproq namligi</h3><div class="h-80"><canvas id="moistureLiveChart"></canvas></div></div>
+          <div class="bg-slate-900 rounded-3xl p-7 border border-slate-700"><h3 class="text-xl font-semibold mb-6">Harorat o'zgarishi</h3><div class="h-80"><canvas id="tempLiveChart"></canvas></div></div>
+        </div>
+
+        <div class="mt-10">
+          <h3 class="text-2xl font-semibold mb-6">Faol qurilmalar</h3>
+          <div id="devicesContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script src="monitoring.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaSmart | Profil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: "Space Grotesk", "Segoe UI", sans-serif; }
+    .profile-avatar { background: linear-gradient(135deg, #1dd3b0, #58b9ff); }
+    .panel {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(8, 15, 29, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      box-shadow: 0 28px 80px rgba(2, 12, 27, 0.32);
+    }
+  </style>
+</head>
+<body class="bg-[radial-gradient(circle_at_top_left,_rgba(29,211,176,0.12),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(88,185,255,0.12),_transparent_30%),linear-gradient(135deg,_#020617,_#071427_45%,_#0a1c2f_100%)] text-white min-h-screen">
+  <div class="flex min-h-screen">
+    <div class="w-72 bg-slate-950/90 border-r border-slate-800 flex flex-col backdrop-blur">
+      <div class="p-6 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-300 to-cyan-300 text-slate-950 flex items-center justify-center text-2xl">
+            <i class="fa-solid fa-droplet"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">AquaSmart</h1>
+            <p class="text-xs text-emerald-300">Smart Irrigation Control</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-4 space-y-1">
+        <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a href="/plants" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-seedling"></i><span>O'simliklar</span></a>
+        <a href="/statistics" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-chart-line"></i><span>Statistika</span></a>
+        <a href="/monitoring" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-wifi"></i><span>Monitoring</span></a>
+        <a href="/settings" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-gear"></i><span>Sozlamalar</span></a>
+        <a href="/profile" class="flex items-center gap-3 px-4 py-3 bg-emerald-500/15 text-emerald-300 rounded-2xl"><i class="fa-solid fa-user"></i><span class="font-medium">Profil</span></a>
+      </nav>
+
+      <div class="p-4 border-t border-slate-800">
+        <button onclick="logout()" class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Chiqish
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-auto">
+      <header class="bg-slate-950/70 border-b border-slate-800 px-8 py-6 backdrop-blur">
+        <div class="flex items-center gap-4">
+          <i class="fa-solid fa-id-card text-3xl text-emerald-400"></i>
+          <div>
+            <h2 class="text-3xl font-bold">Profil va Xavfsizlik</h2>
+            <p class="text-slate-400">Hisob ma'lumotlari, login va parol boshqaruvi</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="p-8 max-w-6xl mx-auto space-y-8">
+        <div class="panel rounded-[2rem] p-8 flex flex-col lg:flex-row gap-8 items-center">
+          <div class="profile-avatar w-32 h-32 rounded-[2rem] flex items-center justify-center text-5xl shadow-2xl">
+            <i class="fa-solid fa-user"></i>
+          </div>
+
+          <div class="flex-1 text-center lg:text-left">
+            <p class="text-sm uppercase tracking-[0.25em] text-emerald-300/70">AquaSmart Account</p>
+            <h1 id="userName" class="text-4xl md:text-5xl font-bold mt-2">--</h1>
+            <p id="roleLocation" class="text-cyan-300 text-lg mt-2">--</p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-5">
+              <div class="px-4 py-2 bg-emerald-500/10 text-emerald-300 text-sm rounded-2xl flex items-center gap-2">
+                <i class="fa-solid fa-circle-check"></i>
+                Tasdiqlangan foydalanuvchi
+              </div>
+              <div id="memberSince" class="px-4 py-2 bg-slate-800 text-sm rounded-2xl">--</div>
+              <div class="px-4 py-2 bg-slate-800 text-sm rounded-2xl">
+                Login: <span id="usernameBadge" class="text-emerald-300">--</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="editProfile()" class="px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-3xl font-semibold flex items-center gap-3 transition">
+            <i class="fa-solid fa-pen"></i>
+            Profilni tahrirlash
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-8">
+          <div class="space-y-8">
+            <div class="panel rounded-[2rem] p-8">
+              <h3 class="text-2xl font-semibold mb-6">Shaxsiy ma'lumotlar</h3>
+              <div class="grid md:grid-cols-2 gap-4 text-sm">
+                <div class="bg-slate-900/70 rounded-3xl p-5"><p class="text-slate-400">To'liq ism</p><p id="fullName" class="text-lg font-semibold mt-2">--</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-5"><p class="text-slate-400">Login</p><p id="username" class="text-lg font-semibold mt-2">--</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-5"><p class="text-slate-400">Telefon</p><p id="phone" class="text-lg font-semibold mt-2">--</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-5"><p class="text-slate-400">Email</p><p id="email" class="text-lg font-semibold mt-2 break-all">--</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-5 md:col-span-2"><p class="text-slate-400">Manzil</p><p id="address" class="text-lg font-semibold mt-2">--</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-5"><p class="text-slate-400">Qo'shilgan sana</p><p id="joinedAt" class="text-lg font-semibold mt-2">--</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-5"><p class="text-slate-400">Joylashuv</p><p id="locationText" class="text-lg font-semibold mt-2">--</p></div>
+              </div>
+            </div>
+
+            <div class="panel rounded-[2rem] p-8">
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <h3 class="text-2xl font-semibold">Hisob statistikasi</h3>
+                <span class="text-sm text-slate-400">So'nggi faoliyat ko'rsatkichlari</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-6">
+                <div class="bg-slate-900/70 rounded-3xl p-6 text-center"><p id="statPlants" class="text-5xl font-bold text-emerald-300">0</p><p class="text-slate-400 mt-2">Faol o'simliklar</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-6 text-center"><p id="statWaterSaved" class="text-5xl font-bold text-cyan-300">0</p><p class="text-slate-400 mt-2">Tejalgan suv</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-6 text-center"><p id="statEfficiency" class="text-5xl font-bold text-emerald-300">0%</p><p class="text-slate-400 mt-2">Samaradorlik</p></div>
+                <div class="bg-slate-900/70 rounded-3xl p-6 text-center"><p id="statCycles" class="text-5xl font-bold text-cyan-300">0</p><p class="text-slate-400 mt-2">7 kunlik sikllar</p></div>
+              </div>
+
+              <div class="mt-10">
+                <h4 class="font-semibold mb-4 text-emerald-300">Yutuqlar</h4>
+                <div id="achievements" class="flex flex-wrap gap-3"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <div class="panel rounded-[2rem] p-8">
+              <div class="flex items-center gap-3 mb-6">
+                <i class="fa-solid fa-user-lock text-2xl text-emerald-300"></i>
+                <div>
+                  <h3 class="text-2xl font-semibold">Kirish ma'lumotlari</h3>
+                  <p class="text-slate-400 text-sm">Login va parolni shu yerda yangilang</p>
+                </div>
+              </div>
+
+              <div id="accountMessage" class="hidden rounded-2xl px-4 py-3 text-sm mb-4"></div>
+
+              <div class="space-y-4">
+                <div>
+                  <label for="accountUsername" class="block text-sm text-slate-400 mb-2">Yangi login</label>
+                  <input id="accountUsername" type="text" placeholder="Masalan: admin" class="w-full bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-emerald-400">
+                </div>
+                <button onclick="saveAccountLogin()" class="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-2xl font-semibold transition">
+                  Loginni saqlash
+                </button>
+              </div>
+
+              <div class="mt-8 pt-8 border-t border-slate-800 space-y-4">
+                <div>
+                  <label for="oldPassword" class="block text-sm text-slate-400 mb-2">Joriy parol</label>
+                  <input id="oldPassword" type="password" class="w-full bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                  <label for="newPassword" class="block text-sm text-slate-400 mb-2">Yangi parol</label>
+                  <input id="newPassword" type="password" class="w-full bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                  <label for="confirmPassword" class="block text-sm text-slate-400 mb-2">Parolni tasdiqlang</label>
+                  <input id="confirmPassword" type="password" class="w-full bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-400">
+                </div>
+                <button onclick="changeAccountPassword()" class="w-full py-4 bg-cyan-400 hover:bg-cyan-300 text-slate-950 rounded-2xl font-semibold transition">
+                  Parolni yangilash
+                </button>
+              </div>
+            </div>
+
+            <div class="panel rounded-[2rem] p-8">
+              <h3 class="text-xl font-semibold mb-4">Xavfsizlik eslatmasi</h3>
+              <ul class="space-y-3 text-sm text-slate-300 leading-6">
+                <li class="flex gap-3"><i class="fa-solid fa-shield-halved text-emerald-300 mt-1"></i><span>Login kamida 3 ta belgidan iborat bo'lsin va oddiy yozuvlardan foydalaning.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-key text-cyan-300 mt-1"></i><span>Yangi parolni kamida 6 belgidan iborat qiling, eng yaxshisi raqam va harflarni aralashtiring.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-wifi text-emerald-300 mt-1"></i><span>`192.168.0.224:5000` manzilidan kirayotgan foydalanuvchilar uchun shu login-parol amal qiladi.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+    <div class="panel rounded-[2rem] p-8 w-full max-w-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Profilni tahrirlash</h3>
+        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input id="editName" type="text" placeholder="Ism" class="bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-emerald-400">
+        <input id="editRole" type="text" placeholder="Rol" class="bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-emerald-400">
+        <input id="editPhone" type="text" placeholder="Telefon" class="bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-emerald-400">
+        <input id="editEmail" type="email" placeholder="Email" class="bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-emerald-400">
+        <input id="editLocation" type="text" placeholder="Joylashuv" class="bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-emerald-400 md:col-span-2">
+        <textarea id="editAddress" placeholder="Manzil" class="bg-slate-900/80 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-emerald-400 md:col-span-2 min-h-28"></textarea>
+      </div>
+
+      <div class="flex gap-4 mt-8">
+        <button onclick="closeProfileModal()" class="flex-1 py-4 bg-slate-700 hover:bg-slate-600 rounded-2xl font-medium transition">Bekor qilish</button>
+        <button onclick="saveProfile()" class="flex-1 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-2xl font-semibold transition">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script src="profil_sahifasi.js" defer></script>
+</body>
+</html>

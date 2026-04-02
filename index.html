@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI agronom|Secure Smart Irrigation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+    :root {
+      --mint: #8ef0d1;
+      --cyan: #77d9ff;
+      --ink: #06111a;
+      --panel: rgba(7, 20, 31, 0.72);
+      --line: rgba(148, 163, 184, 0.14);
+    }
+    body { font-family: 'Manrope', sans-serif; }
+    .display-font { font-family: 'Space Grotesk', sans-serif; }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(142, 240, 209, 0.20), transparent 25%),
+        radial-gradient(circle at 88% 20%, rgba(119, 217, 255, 0.18), transparent 22%),
+        radial-gradient(circle at 70% 76%, rgba(34, 197, 94, 0.12), transparent 20%),
+        linear-gradient(135deg, #020711 0%, #071520 30%, #0a2230 60%, #0c1d21 100%);
+    }
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .glass {
+      background: linear-gradient(180deg, rgba(9, 18, 29, 0.78), rgba(5, 10, 18, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 32px 100px rgba(1, 7, 18, 0.45);
+    }
+    .soft-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.76), rgba(8, 15, 29, 0.9));
+      border: 1px solid var(--line);
+    }
+    .hero-intro {
+      max-width: 52rem;
+      padding: 1.6rem;
+      border-radius: 2rem;
+      background: linear-gradient(180deg, rgba(7, 20, 31, 0.30), rgba(7, 20, 31, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 70px rgba(2, 8, 18, 0.18);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 231, 183, 0.26);
+      background: rgba(7, 20, 31, 0.70);
+      color: #dcfce7;
+      box-shadow: 0 12px 30px rgba(2, 8, 18, 0.18);
+    }
+    .hero-title {
+      color: #f8fbff;
+      text-shadow: 0 10px 34px rgba(2, 8, 18, 0.38);
+    }
+    .hero-highlight {
+      display: inline-block;
+      color: transparent;
+      background-image: linear-gradient(90deg, #bbf7d0 0%, #b6f1ff 48%, #99f6e4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: none;
+    }
+    .hero-copy {
+      color: #dbeafe;
+      text-shadow: 0 4px 24px rgba(2, 8, 18, 0.18);
+    }
+  </style>
+</head>
+<body class="hero-bg grid-overlay min-h-screen text-white">
+  <div class="relative overflow-hidden min-h-screen">
+    <div class="absolute top-8 left-8 w-64 h-64 rounded-full bg-emerald-300/10 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-cyan-300/10 blur-3xl"></div>
+
+    <main class="relative px-6 py-8 lg:px-10">
+      <div class="max-w-7xl mx-auto min-h-[calc(100vh-4rem)] grid xl:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
+        <section class="py-8">
+          <div class="hero-intro">
+            <div class="hero-kicker px-4 py-2 text-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+              AquaSmart Network Ready
+            </div>
+
+            <h1 class="hero-title display-font mt-8 text-5xl md:text-7xl leading-[0.92] tracking-[-0.04em]">
+              Sug'orishni boshqarish,
+              <span class="hero-highlight">kuzatish va tejash</span>
+              uchun yagona kirish nuqtasi.
+            </h1>
+
+            <p class="hero-copy mt-7 max-w-2xl text-lg md:text-xl leading-8">
+              AquaSmart issiqxona, tomchilatib sug'orish va maydon monitoringi uchun yaratilgan boshqaruv platformasi. Login qilgach siz sensorlar, zonalar, statistika va tizim sozlamalarini bitta panelda boshqarasiz.
+            </p>
+          </div>
+
+          <div class="mt-10 grid sm:grid-cols-3 gap-4 max-w-3xl">
+            <div class="soft-card rounded-[1.75rem] p-5">
+              <p class="text-sm uppercase tracking-[0.18em] text-emerald-200/80">Monitoring</p>
+              <p class="text-3xl font-extrabold mt-3 text-emerald-200">24/7</p>
+              <p class="text-sm text-slate-400 mt-2">Real vaqt sensor oqimi va ogohlantirishlar</p>
+            </div>
+            <div class="soft-card rounded-[1.75rem] p-5">
+              <p class="text-sm uppercase tracking-[0.18em] text-cyan-200/80">Control</p>
+              <p class="text-3xl font-extrabold mt-3 text-cyan-200">6 ta</p>
+              <p class="text-sm text-slate-400 mt-2">Dashboard ichidagi asosiy boshqaruv bo'limi</p>
+            </div>
+            <div class="soft-card rounded-[1.75rem] p-5">
+              <p class="text-sm uppercase tracking-[0.18em] text-emerald-200/80">Efficiency</p>
+              <p class="text-3xl font-extrabold mt-3 text-emerald-200">Aqua</p>
+              <p class="text-sm text-slate-400 mt-2">Suv sarfi va namlikni uyg'un boshqarish</p>
+            </div>
+          </div>
+
+          <div class="mt-10 grid md:grid-cols-2 gap-5 max-w-4xl">
+            <div class="glass rounded-[2rem] p-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm uppercase tracking-[0.18em] text-emerald-200/80">Live Zone</p>
+                  <p class="mt-3 text-3xl font-bold">B sektorida namlik balansda</p>
+                </div>
+                <div class="w-14 h-14 rounded-2xl bg-emerald-300/15 text-emerald-200 flex items-center justify-center text-2xl">
+                  <i class="fa-solid fa-droplet"></i>
+                </div>
+              </div>
+              <div class="mt-6 h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full w-[72%] rounded-full bg-gradient-to-r from-emerald-300 to-cyan-300"></div>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-sm text-slate-400">
+                <span>Optimal diapazon</span>
+                <span class="text-emerald-200">72%</span>
+              </div>
+            </div>
+
+            <div class="glass rounded-[2rem] p-6">
+              <p class="text-sm uppercase tracking-[0.18em] text-cyan-200/80">Platform Access</p>
+              <p class="mt-3 text-3xl font-bold">Local tarmoqdan kirish tayyor</p>
+              <p class="mt-3 text-slate-400 leading-7">Dashboard `localhost` orqali ham, ichki tarmoqdagi `192.168.0.224:5000` orqali ham ishlaydi. Login ma'lumotlarini profil sahifasidan yangilash mumkin.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="xl:pl-8">
+          <div class="glass rounded-[2rem] p-8 md:p-10 max-w-xl mx-auto">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="w-16 h-16 rounded-[1.5rem] bg-gradient-to-br from-emerald-300 to-cyan-300 text-slate-950 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-right-to-bracket"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-[0.24em] text-slate-400">Secure Access</p>
+                <h2 class="display-font text-4xl font-bold">Dashboardga kirish</h2>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="soft-card rounded-3xl p-4">
+                <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Panel</p>
+                <p class="mt-2 text-xl font-semibold">Monitoring</p>
+              </div>
+              <div class="soft-card rounded-3xl p-4">
+                <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Access</p>
+                <p class="mt-2 text-xl font-semibold">Profile Security</p>
+              </div>
+            </div>
+
+            <form id="loginForm" class="space-y-5">
+              <div>
+                <label for="login" class="block text-sm uppercase tracking-[0.18em] text-slate-400 mb-2">Login</label>
+                <input id="login" type="text" placeholder="Username yoki email" class="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-5 py-4 text-lg focus:outline-none focus:ring-2 focus:ring-emerald-300/45">
+              </div>
+
+              <div>
+                <label for="password" class="block text-sm uppercase tracking-[0.18em] text-slate-400 mb-2">Parol</label>
+                <input id="password" type="password" placeholder="Parolni kiriting" class="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-5 py-4 text-lg focus:outline-none focus:ring-2 focus:ring-cyan-300/45">
+              </div>
+
+              <div id="loginError" class="hidden rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-100"></div>
+
+              <button id="loginButton" type="submit" class="w-full rounded-2xl bg-gradient-to-r from-emerald-300 via-emerald-200 to-cyan-300 px-5 py-4 text-lg font-bold text-slate-950 transition hover:scale-[1.01]">
+                Dashboardga kirish
+              </button>
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-white/10 text-sm text-slate-400 space-y-2">
+              <p>AquaSmart hududiy tarmoq va lokal boshqaruv uchun moslangan.</p>
+              <p>Login yoki parolni keyinroq profil sahifasidan o'zgartirishingiz mumkin.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script src="login.js" defer></script>
+</body>
+</html>

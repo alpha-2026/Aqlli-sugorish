@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aqlli sug'orish tizimi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-cyan-950 to-emerald-950 text-white min-h-screen">
+  <div class="flex min-h-screen">
+    <div id="sidebar" class="fixed lg:static inset-y-0 left-0 w-72 bg-slate-900/95 border-r border-slate-700 -translate-x-full lg:translate-x-0 z-50 transition-transform duration-300 overflow-y-auto backdrop-blur">
+      <div class="p-6 border-b border-slate-700">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-400 text-slate-950 flex items-center justify-center text-2xl">
+            <i class="fa-solid fa-droplet"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold">Aqlli sug'orish tizimi</h1>
+            <p class="text-xs text-emerald-300">Smart Irrigation Command</p>
+          </div>
+        </div>
+      </div>
+      <nav class="p-4 space-y-1">
+        <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 bg-emerald-600/20 text-emerald-300 rounded-2xl"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a href="/plants" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-seedling"></i><span>O'simliklar</span></a>
+        <a href="/statistics" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-chart-line"></i><span>Statistika</span></a>
+        <a href="/monitoring" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-wifi"></i><span>Monitoring</span></a>
+        <a href="/settings" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-gear"></i><span>Sozlamalar</span></a>
+        <a href="/profile" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-2xl text-slate-300"><i class="fa-solid fa-user"></i><span>Profil</span></a>
+      </nav>
+      <div class="mt-auto p-4 border-t border-slate-800">
+        <button onclick="logout()" class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Chiqish
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1">
+      <header class="bg-slate-900/80 border-b border-slate-700 px-4 py-4 lg:px-8 flex items-center justify-between backdrop-blur">
+        <div class="flex items-center gap-4">
+          <button onclick="toggleSidebar()" class="lg:hidden text-3xl"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <h2 class="text-2xl font-bold">Aqlli sug'orish tizimi dashboardi</h2>
+            <p class="text-slate-400 text-sm"><span id="plantsCount">0</span> ta ekin real vaqt rejimida kuzatilmoqda</p>
+          </div>
+        </div>
+        <button onclick="toggleIrrigation()" class="bg-emerald-500 hover:bg-emerald-400 px-5 py-2.5 rounded-2xl font-semibold text-sm transition">
+          Tizim: <span id="statusText" class="font-bold">ON</span>
+        </button>
+      </header>
+
+      <div class="p-4 lg:p-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="bg-gradient-to-br from-cyan-500 to-blue-500 p-5 rounded-3xl shadow-xl shadow-cyan-950/40">
+            <p class="text-sm opacity-90">Tuproq namligi</p>
+            <p id="moisture" class="text-4xl font-bold mt-2">--%</p>
+          </div>
+          <div class="bg-gradient-to-br from-orange-500 to-amber-500 p-5 rounded-3xl shadow-xl shadow-orange-950/40">
+            <p class="text-sm opacity-90">Harorat</p>
+            <p id="temp" class="text-4xl font-bold mt-2">-- C</p>
+          </div>
+          <div class="bg-gradient-to-br from-emerald-500 to-teal-500 p-5 rounded-3xl shadow-xl shadow-emerald-950/40">
+            <p class="text-sm opacity-90">Sarflangan suv</p>
+            <p id="water" class="text-4xl font-bold mt-2">-- L</p>
+          </div>
+          <div class="bg-gradient-to-br from-sky-500 to-cyan-500 p-5 rounded-3xl shadow-xl shadow-sky-950/40">
+            <p class="text-sm opacity-90">Tizim holati</p>
+            <p id="mainStatus" class="text-4xl font-bold mt-2">ON</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-slate-900/90 rounded-3xl p-5 lg:p-7 border border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-semibold">Haftalik sug'orish grafigi</h3>
+              <span class="text-sm text-slate-400">Bildirishnoma: <span id="notificationsCount">0</span></span>
+            </div>
+            <div class="h-64 lg:h-80">
+              <canvas id="weeklyChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/90 rounded-3xl p-5 lg:p-7 border border-slate-800">
+            <h3 class="text-lg font-semibold mb-4">Keyingi sug'orish</h3>
+            <div class="text-center py-10">
+              <div id="nextIrrigationTime" class="text-6xl font-bold text-emerald-400">--:--</div>
+              <p id="nextIrrigationDate" class="text-slate-400">--</p>
+              <div class="mt-8 space-y-3 text-sm">
+                <div class="flex justify-between"><span>Miqdor:</span><span id="nextIrrigationAmount">--</span></div>
+                <div class="flex justify-between"><span>Muddat:</span><span id="nextIrrigationDuration">--</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script src="index.js" defer></script>
+</body>
+</html>
